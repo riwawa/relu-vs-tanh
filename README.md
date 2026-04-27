@@ -1,38 +1,38 @@
-# Comparando ReLU vs Tanh na prática
+# Comparing ReLU vs Tanh in Practice
 
-Este é um mini projeto que desenvolvi para entender melhor, na prática, como diferentes funções de ativação impactam o treinamento de redes neurais.
+This is a mini project I developed to better understand, in practice, how different activation functions impact the training of neural networks.
 
-A ideia foi aplicar um conceito apresentado no artigo *Deep Sparse Rectifier Neural Networks* (Glorot, Bordes, Bengio), que discute o uso de funções ReLU e sua relação com **sparsity (esparsidade)** em redes profundas.
+The idea was to apply a concept from the paper *Deep Sparse Rectifier Neural Networks* (Glorot, Bordes, Bengio), which discusses the use of ReLU functions and their relationship with **sparsity** in deep networks.
 
 ---
 
-## Objetivo
+## Objective
 
-Comparar o comportamento de duas funções de ativação:
+To compare the behavior of two activation functions:
 
 - **ReLU (Rectified Linear Unit)**
-- **Tanh (Tangente Hiperbólica)**
+- **Tanh (Hyperbolic Tangent)**
 
-Focando em dois pontos principais:
-- Convergência do treinamento (loss)
-- Sparsity das ativações
-
----
-
-## Metodologia
-
-- Dois modelos com a **mesma arquitetura**
-- Única diferença: função de ativação (ReLU vs Tanh)
-- Treinamento por 5 épocas
-- Avaliação da:
-  - Loss por época
-  - Sparsity (proporção de ativações iguais a zero)
+Focusing on two main aspects:
+- Training convergence (loss)
+- Activation sparsity
 
 ---
 
-## 📉 Resultados
+## Methodology
 
-### Treinamento
+- Two models with the **same architecture**
+- Only difference: activation function (ReLU vs Tanh)
+- Training for 5 epochs
+- Evaluation based on:
+  - Loss per epoch
+  - Sparsity (proportion of zero activations)
+
+---
+
+## -> Results
+
+### Training
 
 **ReLU**
 Epoch 1, Loss: 262.1470
@@ -40,7 +40,6 @@ Epoch 2, Loss: 99.4430
 Epoch 3, Loss: 66.8408
 Epoch 4, Loss: 46.7260
 Epoch 5, Loss: 36.7936
-
 
 **Tanh**
 Epoch 1, Loss: 272.6607
@@ -59,51 +58,51 @@ Epoch 5, Loss: 44.9013
 
 ---
 
-## Interpretação
+## Interpretation
 
-- A **ReLU convergiu mais rápido** e atingiu menor loss final
-- A **Tanh teve aprendizado mais lento**
-- A **ReLU gerou sparsity significativa (~50%)**, enquanto a Tanh não gerou ativações nulas
+- **ReLU converged faster** and reached a lower final loss
+- **Tanh showed slower learning**
+- **ReLU produced significant sparsity (~50%)**, while Tanh produced no zero activations
 
-Isso acontece porque:
+This happens because:
 
-- A ReLU “desliga” neurônios quando a entrada é negativa
-- Já a Tanh sempre produz valores diferentes de zero
-
----
-
-## Conexão com o artigo
-
-O artigo mostra que redes com ReLU:
-
-- Criam representações esparsas (com zeros reais)
-- Facilitam o fluxo de gradiente
-- Podem treinar melhor redes profundas
-
-Esse comportamento apareceu claramente neste experimento.
+- ReLU “turns off” neurons when the input is negative
+- Tanh always produces non-zero outputs
 
 ---
 
-## Aprendizados
+## Connection with the Paper
 
-Esse projeto foi importante para:
+The paper shows that ReLU networks:
 
-- Entender na prática o impacto da função de ativação
-- Ver como conceitos teóricos aparecem nos dados reais
-- Explorar a ideia de **sparsity em redes neurais**
+- Create sparse representations (with real zeros)
+- Improve gradient flow
+- Can train deep networks more effectively
 
----
-
-## Próximos passos
-
-- Testar mais épocas
-- Avaliar outros datasets
-- Comparar com outras funções (Leaky ReLU, ELU)
-- Medir impacto em métricas além da loss
+This behavior clearly appeared in this experiment.
 
 ---
 
-## Referência
+## Learnings
+
+This project helped me:
+
+- Understand the practical impact of activation functions
+- See how theoretical concepts show up in real experiments
+- Explore the idea of **sparsity in neural networks**
+
+---
+
+## Next Steps
+
+- Train for more epochs
+- Test on different datasets
+- Compare with other activations (Leaky ReLU, ELU)
+- Evaluate beyond loss metrics
+
+---
+
+## Reference
 
 - Glorot, X., Bordes, A., Bengio, Y.  
   *Deep Sparse Rectifier Neural Networks* (2011)
